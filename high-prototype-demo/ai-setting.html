@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AI 推荐选礼 - 送点啥</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  html, body { width:100%; height:100%; overflow:hidden; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  .tag-btn { transition: none; }
+  .sheet { box-shadow: none; }
+  .card { border: 2px solid var(--ink); }
+  .budget-input { border: 2px solid var(--ink); background: var(--card); outline: none; }
+  /* 手机端形态：隐藏 number 输入框自带的上下增减箭头，点击后自行输入数字 */
+  input[type="number"] { -moz-appearance: textfield; appearance: textfield; }
+  input[type="number"]::-webkit-inner-spin-button,
+  input[type="number"]::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+<script src="catalog.js"></script>
+<script src="contacts.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回礼品池" class="w-8 h-8 soft-card grid place-items-center" href="home.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="text-[14px] font-bold">AI 推荐选礼</h1>
+<span class="w-8 h-8"></span>
+</header>
+<!-- 主体内容，唯一滚动区 -->
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-3 pt-3 pb-5">
+<section class="prompt-card"><b>今天想挑一份什么礼物？</b><p>先选收礼人，再点选预算、品类或送礼时机。候选词会填入下方，可继续编辑。</p></section>
+<!-- 分区二：送给谁（整块可点的下拉方框） -->
+<section class="card px-3 py-3">
+<h2 class="text-[14px] font-bold">选择关系人（选填）</h2>
+<div class="mt-3" id="receiverSelect">
+<button aria-controls="receiverList" aria-expanded="false" class="w-full h-11 border-2 border-[#1b1b1b] bg-white px-3 flex items-center justify-between text-left" id="receiverToggle" type="button">
+<span class="text-[16px]" id="receiverLabel">不指定</span>
+<span class="text-[12px] leading-none" id="receiverArrow">▼</span>
+</button>
+<div class="border-2 border-[#1b1b1b] border-t-0 bg-white" hidden="" id="receiverList">
+<button class="receiver-item bg-[#1b1b1b] text-white block w-full text-left px-3 py-2.5 text-[13px] border-b  border-[#d8d8d5]" data-name="---" type="button">不指定</button>
+</div>
+</div>
+</section>
+<section class="prompt-options">
+<div id="choices"></div>
+<h3>试试这样问</h3><button>预算 400 元，推荐适合日常用的养生礼物</button>
+<button>朋友搬新家，有哪些好看又实用的茶具？</button>
+</section></main>
+<!-- 底部：自然语言需求输入框 + 生成推荐 -->
+<div class="flex-shrink-0 border-t-2 border-[#1b1b1b] px-3 py-3 bg-white">
+<input class="block w-full h-10 border-2 border-[#1b1b1b] bg-white px-3 text-[13px] outline-none" id="chatInput" placeholder="在此处描述想要礼物的要求" type="text"/>
+<button class="block w-full mt-2.5 py-3 text-center bg-[#1b1b1b] text-white text-[16px] font-bold" id="generateBtn" type="button">生成推荐</button>
+</div>
+</div>
+<script>
+    // 联系人下拉：整个方框可点，▼ / ▲ 随展开状态切换，列表为全部关系人
+    var toggleBtn = document.getElementById('receiverToggle');
+    var list = document.getElementById('receiverList');
+    var label = document.getElementById('receiverLabel');
+    list.style.cssText='max-height:220px;overflow:auto';
+    Contacts.names.forEach(name=>{
+      const button=list.firstElementChild.cloneNode(true);
+      button.classList.remove('bg-[#1b1b1b]','text-white');
+      button.textContent=button.dataset.name=name;
+      button.dataset.id=Contacts.named(name).id;
+      list.append(button);
+    });
+    var items = document.querySelectorAll('.receiver-item');
+
+    function setOpen(open) {
+      list.hidden = !open;
+      toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    toggleBtn.addEventListener('click', function () {
+      setOpen(list.hidden);
+    });
+
+    items.forEach(function (item) {
+      item.addEventListener('click', function () {
+        items.forEach(function (i) {
+          i.classList.remove('bg-[#1b1b1b]', 'text-white');
+        });
+        item.classList.add('bg-[#1b1b1b]', 'text-white');
+        label.textContent=item.textContent; label.dataset.id=item.dataset.id || '';
+        setOpen(false);
+      });
+    });
+
+    const preselected = new URLSearchParams(location.search).get('person');
+    if(preselected) Array.from(items).find(item=>item.dataset.id===preselected)?.click();
+    // 自然语言需求：直接带入「生成推荐」
+    const chatInput = document.getElementById('chatInput');
+    const budgets=['200 元以内','200 至 400 元','400 至 500 元','500 元左右'];
+    const choices=document.getElementById('choices');
+    const tokens=()=>chatInput.value.split(/[，,]/).map(t=>t.trim()).filter(Boolean);
+    function mark(){
+      choices.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',tokens().includes(b.textContent)));
+    }
+    for(const [group,values] of Object.entries({预算:budgets,...giftFilters})){
+      const heading=document.createElement('h3');heading.textContent=group;choices.append(heading);
+      values.forEach(value=>{
+        const b=document.createElement('button');b.textContent=value;choices.append(b);
+        b.onclick=()=>{
+          const current=tokens();
+          const next=current.filter(t=>t!==value && !(group==='预算' && budgets.includes(t)));
+          if(!current.includes(value))next.push(value);
+          chatInput.value=next.join('，');chatInput.scrollLeft=chatInput.scrollWidth;mark();
+        };
+      });
+    }
+    chatInput.oninput=mark;mark();
+    document.querySelectorAll('.prompt-options > button').forEach(b=>b.onclick=()=>{
+      chatInput.value=b.textContent;mark();chatInput.focus();
+    });
+
+    document.getElementById('generateBtn').addEventListener('click', function () {
+      var receiver = label.dataset.id || '';
+      var min = '0';
+      var max = '9999';
+      var need = chatInput.value.trim();
+      if (need.includes('200 元以内')) max = 200;
+      if (need.includes('200 至 400 元')) { min = 200; max = 400; }
+      if (need.includes('400 至 500 元')) { min=400; max=500; }
+      if (need.includes('500 元左右')) { min = 450; max = 550; }
+      if (need.includes('预算 400 元')) max = 400;
+      location.href = 'ai-result.html?person=' + encodeURIComponent(receiver) + '&min=' + encodeURIComponent(min) + '&max=' + encodeURIComponent(max) + '&need=' + encodeURIComponent(need);
+    });
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

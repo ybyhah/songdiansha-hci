@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>添加关系人 - 送点啥</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color: transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  .card { border:1.5px solid var(--ink); border-radius:10px 8px 11px 9px / 9px 11px 8px 10px; }
+  .soft-card { border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; }
+  .surface-card { border:1.5px dashed var(--ink-3); border-radius:10px 8px 12px 9px / 9px 12px 8px 10px; }
+  . { font-family:"KaiTi","STKaiti","PingFang SC",serif; }
+  .field { width:100%; background:var(--card); border:1.3px solid var(--ink-3); border-radius:8px 10px 8px 9px/10px 8px 9px 8px; padding:8px 10px; font-size:12px; color:var(--ink); outline:none; }
+  .field::placeholder { color:var(--muted); }
+  .field:focus { border:1.5px solid var(--ink); }
+  .chip { position:relative; border:1.3px solid var(--ink-3); border-radius:9px 11px 8px 10px / 11px 8px 10px 9px; padding:4px 10px; font-size:11px; background:var(--card); }
+  .chip.is-on { background:var(--ink); color:var(--card); border-color:var(--ink); }
+  .main-scroll { scrollbar-width:none; }
+  .main-scroll::-webkit-scrollbar { display:none; }
+  /* 固定画布 393 × 852：所有页面同宽同高，底部导航不随内容浮动 */
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+<script src="contacts.js"></script>
+<script src="addresses.js"></script>
+</head>
+<body class="w-full h-full m-0 overflow-hidden flex items-center justify-center">
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<header class="flex-shrink-0 flex items-center justify-between px-4 py-3 border-b  border-[#b9b9b6]">
+<a aria-label="返回我的关系" class="w-8 h-8 soft-card grid place-items-center" href="relation.html">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H4"/><path d="M10 6l-6 6 6 6"/></svg>
+</a>
+<h1 class="text-[14px] font-bold" id="pageTitle">添加关系人</h1>
+<span class="w-8 h-8"></span>
+</header>
+<main class="flex-1 min-h-0 overflow-y-auto overflow-x-hidden main-scroll px-4 pt-3 pb-4">
+<p class="text-[10px] text-[#8a8a8a] leading-relaxed">填写基础信息与关键节点后，系统会自动生成购买日、包装日、送达日提醒。</p>
+
+<!-- 基础信息 -->
+<section class="card ra-card mt-3 p-3">
+<h2 class="text-[12px] font-bold">基础信息</h2>
+<div class="mt-2 flex items-center gap-3">
+<button aria-label="上传头像" class="avatar-upload w-14 h-14 flex-shrink-0" type="button"><img alt="用户头像" class="avatar-img w-full h-full" data-avatar="3"/><span class="avatar-camera">＋</span></button>
+<div class="flex-1">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="nameInput">称呼</label>
+<input class="field" id="nameInput" maxlength="12" placeholder="例如：妈妈 / 王经理" type="text"/>
+</div>
+</div>
+<div class="mt-2.5" id="typeBar">
+<div class="flex items-center justify-between mb-1.5">
+<span class="text-[10px] text-[#8a8a8a]" id="typeLabel">关系类型（单选）</span>
+</div>
+<div class="flex flex-wrap items-center gap-2" data-single-group="type" id="typeGroup">
+<button class="chip" data-value="亲人" type="button">亲人</button>
+<button class="chip" data-value="朋友" type="button">朋友</button>
+<button class="chip" data-value="同事" type="button">同事<span class="cat-del" data-del="同事" title="删除关系类型：同事">×</span></button>
+</div>
+</div>
+<div class="mt-2.5">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="ideaInput">一句话描述 TA</label>
+<input class="field" id="ideaInput" placeholder="例如：爱喝茶、怕冷、不喜欢花哨" type="text"/>
+</div>
+</section>
+
+<section class="card ra-card mt-3 p-3">
+<div class="flex items-center justify-between"><h3>收货地址（选填）</h3><button type="button" class="warm" id="newRecipientAddress">＋ 添加地址</button></div>
+<div id="contactAddresses"></div>
+<form id="recipientForm" hidden>
+<input class="field" name="person" placeholder="收货人姓名" aria-label="收货人" required maxlength="25" pattern=".*\S.*">
+<input class="field" name="mobile" placeholder="11 位手机号" aria-label="手机号" type="tel" pattern="1[0-9]{10}" maxlength="11" required>
+<input class="field" name="street" placeholder="省市区、街道及门牌号" aria-label="详细地址" required maxlength="100" pattern=".*\S.*">
+<button type="reset">取消</button><button class="warm" type="submit">保存地址</button>
+</form></section>
+<!-- 重要日期 -->
+<section class="card ra-card mt-3 p-3">
+<h2 class="text-[12px] font-bold">重要日期</h2>
+<div class="mt-2.5">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="dateName">日期名称</label>
+<input class="field" id="dateName" placeholder="例如：生日 / 纪念日 / 乔迁" type="text"/>
+</div>
+<div class="mt-2.5 flex items-center gap-2">
+<div class="flex-1">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="dateValue">日期</label>
+<input class="field" id="dateValue" type="date"/>
+</div>
+<div class="flex-1">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="dateRepeat">重复方式</label>
+<select class="field" id="dateRepeat">
+<option>每年重复</option>
+<option>仅提醒一次</option>
+<option>提前 30 天提醒</option>
+</select>
+</div>
+</div>
+<div class="mt-2.5">
+<span class="text-[10px] text-[#8a8a8a] block mb-1.5">自动节点（生成的提醒）</span>
+<div class="flex flex-wrap gap-1.5">
+<span class="soft-card px-2 py-[2px] text-[10px]">购买日</span>
+<span class="soft-card px-2 py-[2px] text-[10px]">包装日</span>
+<span class="soft-card px-2 py-[2px] text-[10px]">送达日</span>
+</div>
+</div>
+</section>
+
+<!-- 偏好 -->
+<section class="card ra-card mt-3 p-3">
+<h2 class="text-[12px] font-bold">偏好（可多选）</h2>
+<div class="mt-2 flex flex-wrap gap-2" data-multi-group="pref">
+<button class="chip" data-value="实用" type="button">实用</button>
+<button class="chip" data-value="健康" type="button">健康</button>
+<button class="chip" data-value="浪漫" type="button">浪漫</button>
+<button class="chip" data-value="高颜值" type="button">高颜值</button>
+<button class="chip" data-value="礼盒" type="button">礼盒</button>
+<button class="chip" data-value="不喜欢花哨" type="button">不喜欢花哨</button>
+</div>
+<div class="mt-2.5">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="likeInput">喜欢的事物</label>
+<input class="field" id="likeInput" placeholder="例如：养生、喝茶、散步" type="text"/>
+</div>
+<div class="mt-2.5">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="dislikeInput">忌口 / 忌讳</label>
+<input class="field" id="dislikeInput" placeholder="例如：不喝酒、不送钟表" type="text"/>
+</div>
+</section>
+
+<!-- 已送礼物 -->
+<section class="card ra-card mt-3 p-3">
+<div class="flex items-center justify-between">
+<h2 class="text-[12px] font-bold">已送礼物</h2>
+<span class="text-[10px] text-[#8a8a8a]">选填 · 可后补</span>
+</div>
+<div class="mt-2.5" id="sentList">
+<div class="flex items-center gap-2 mb-2 sent-row">
+<input class="field flex-[1.4]" placeholder="礼物名称" type="text"/>
+<input class="field flex-1" placeholder="日期" type="text"/>
+<button aria-label="删除这条礼物记录" class="sent-del text-[#8a8a8a] flex-shrink-0" type="button">
+<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg>
+</button>
+</div>
+</div>
+<button class="surface-card w-full py-2 text-[11px] text-[#4a4a4a] mt-1" id="addSent" type="button">+ 添加一条已送礼物</button>
+<div class="mt-2.5">
+<label class="text-[10px] text-[#8a8a8a] block mb-1" for="feedbackInput">上次反馈</label>
+<input class="field" id="feedbackInput" placeholder="例如：很喜欢，但希望更实用一点" type="text"/>
+</div>
+</section>
+
+<div class="surface-card mt-3 p-3 text-[10px] text-[#8a8a8a] leading-relaxed">
+        保存后可在「关系」中查看档案，并在礼品池里直接为 TA 挑选备选礼物；信息仅用于你个人的送礼提醒。
+      </div>
+</main>
+<div class="flex-shrink-0 border-t-[1.5px] border-[#1b1b1b] px-4 py-3 bg-white flex gap-2">
+<a class="soft-card px-4 py-2.5 text-[12px] text-center" href="relation.html">取消</a>
+<a class="card flex-1 block py-2.5 text-center bg-[#1b1b1b] text-white text-[12px] font-bold" href="relation-detail.html" id="saveBtn">保存关系人</a>
+</div>
+</div>
+<script>
+    var typeGroup = document.getElementById('typeGroup');
+    // 编辑已有关系人：关系类型由单选改为可多选（同一人可拥有多个关系类型）
+    var params = new URLSearchParams(location.search);
+    Contacts.typeButtons(typeGroup,'value');
+    const current = Contacts.byId(params.get('id')) || Contacts.named(params.get('name'));
+    var isEditMode = !!current;
+    const recipientBook=AddressBook.contact(current?.addresses || []);
+
+    typeGroup.addEventListener('click', function(e){
+      var chip = e.target.closest('.chip');
+      if (!chip) return;
+      if (isEditMode) {
+        chip.classList.toggle('is-on');
+      } else {
+        typeGroup.querySelectorAll('.chip').forEach(function (c) { c.classList.remove('is-on'); });
+        chip.classList.add('is-on');
+      }
+    });
+
+    document.querySelectorAll('[data-multi-group] .chip').forEach(function (chip) {
+      chip.addEventListener('click', function () {
+        chip.classList.toggle('is-on');
+      });
+    });
+
+    var sentList = document.getElementById('sentList');
+    document.getElementById('addSent').addEventListener('click', function () {
+      var row = document.createElement('div');
+      row.className = 'flex items-center gap-2 mb-2 sent-row';
+      row.innerHTML = '<input class="field flex-[1.4]" placeholder="礼物名称" type="text"/>' +
+        '<input class="field flex-1" placeholder="日期" type="text"/>' +
+        '<button aria-label="删除这条礼物记录" class="sent-del text-[#8a8a8a] flex-shrink-0" type="button">' +
+        '<svg aria-hidden="true" class="text-[16px] ico"  viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6l12 12"/><path d="M18 6L6 18"/></svg></button>';
+      sentList.appendChild(row);
+    });
+
+    sentList.addEventListener('click', function (e) {
+      var del = e.target.closest('.sent-del');
+      if (!del) return;
+      if (sentList.querySelectorAll('.sent-row').length > 1) {
+        del.closest('.sent-row').remove();
+      } else {
+        del.closest('.sent-row').querySelectorAll('input').forEach(function (i) { i.value = ''; });
+      }
+    });
+
+    var saveBtn = document.getElementById('saveBtn');
+
+    // 编辑模式：填入 relation.html 传来的信息；标题、按钮同步切换；类型可多选；保存后回列表页
+    if (isEditMode) {
+      document.getElementById('pageTitle').textContent = '修改关系人';
+      document.getElementById('typeLabel').textContent = '关系类型（可多选）';
+      saveBtn.textContent = '保存修改';
+      saveBtn.setAttribute('href', 'relation.html');
+      document.getElementById('nameInput').value=current.name;
+      document.getElementById('dateName').value=current.occasion;
+      if(current.date) document.getElementById('dateValue').value=current.fullDate || '2026-'+current.date;
+      for(const field of ['idea','like','dislike']) document.getElementById(field+'Input').value=current[field] || '';
+      current.history.forEach(([item,date],i)=>{
+        if(i) document.getElementById('addSent').click();
+        const inputs=sentList.children[i].querySelectorAll('input');
+        inputs[0].value=item; inputs[1].value=date;
+      });
+      document.querySelectorAll('[data-multi-group] .chip').forEach(c=>c.classList.toggle('is-on',current.prefs.includes(c.dataset.value)));
+      const incomingCats=current.cats;
+      typeGroup.querySelectorAll('.chip').forEach(function (c) {
+        c.classList.remove('is-on');
+        if (incomingCats.indexOf(c.getAttribute('data-value')) !== -1) c.classList.add('is-on');
+      });
+    }
+
+    saveBtn.addEventListener('click', function (e) {
+      var name = document.getElementById('nameInput').value.trim();
+      if (!name) {
+        e.preventDefault();
+        saveBtn.textContent = '请先填写称呼';
+        setTimeout(function () { saveBtn.textContent = isEditMode ? '保存修改' : '保存关系人'; }, 1600);
+        return;
+      }
+      e.preventDefault();
+      if(!recipientBook.ready())return;
+      if (Contacts.named(name) && Contacts.named(name)!==current) return Hifi.toast('称呼已存在，请加上备注以便区分');
+      const values=selector=>Array.from(document.querySelectorAll(selector),c=>c.dataset.value);
+      const cats=values('#typeGroup .chip.is-on');
+      const person=current || {id:String(Date.now()),avatar:1,picks:[]};
+      const fullDate=document.getElementById('dateValue').value;
+      Object.assign(person,{name,cats,addresses:recipientBook.items,fullDate,date:fullDate.slice(5),
+        occasion:document.getElementById('dateName').value.trim(),prefs:values('[data-multi-group] .chip.is-on'),
+        history:Array.from(sentList.querySelectorAll('.sent-row'),row=>Array.from(row.querySelectorAll('input'),i=>i.value.trim())).filter(row=>row[0])});
+      for(const field of ['idea','like','dislike']) person[field]=document.getElementById(field+'Input').value.trim();
+      if (!current) Contacts.state.people.push(person);
+      if (Contacts.save()) location.href='relation.html';
+    });
+  </script>
+
+<div class="phone-island"></div>
+<div class="phone-homebar"></div>
+</div>
+</div>
+</div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="stylesheet" href="prototype.css">
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>登录 - 送点啥</title>
+<style>
+  :root { --ink:var(--primary); --ink-2:var(--text-2); --ink-3:var(--muted); }
+  * { -webkit-tap-highlight-color:transparent; }
+  body { font-family:"PingFang SC","Hiragino Sans GB","Microsoft YaHei",system-ui,sans-serif; color:var(--ink); background:var(--soft); }
+  html { width:100%; height:100%; margin:0; background:var(--soft); }
+  body { width:393px; height:852px; margin:0 auto; overflow:hidden; }
+  body > div:first-child { width:393px; height:852px; max-width:none; max-height:none; }
+</style>
+<link rel="stylesheet" href="hifi.css">
+<script src="hifi.js"></script>
+<link rel="stylesheet" href="auth.css"></head>
+<body>
+<div class="phone-stage">
+<div class="phone-frame">
+<div class="phone-screen">
+
+<div class="w-[393px] h-[852px] bg-white flex flex-col overflow-hidden relative border border-[#d5d5d3]">
+<main class="auth">
+<div class="welcome"><a href="mine.html" aria-label="返回我的"><svg aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></a><strong>送点啥</strong></div>
+<form id="account" novalidate>
+<h1>欢迎回来</h1>
+<label for="phone">手机号</label><input id="phone" type="tel" inputmode="numeric" maxlength="11" autocomplete="tel-national" placeholder="请输入 11 位手机号" required>
+<label for="secret">密码</label><div class="secret"><input id="secret" type="password" autocomplete="current-password" placeholder="请输入密码" required><button type="button" id="reveal" aria-pressed="false" aria-label="显示密码" aria-controls="secret"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M2 12Q12 -2 22 12Q12 26 2 12Z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button></div>
+
+<p id="feedback" role="status"></p><button class="hifi-btn-primary" type="submit">登录</button>
+<div class="switch-account">还没有账号？<a href="register.html">立即注册</a></div>
+</form></main></div>
+<div class="phone-island"></div><div class="phone-homebar"></div></div></div></div>
+<script src="auth.js"></script></body></html>

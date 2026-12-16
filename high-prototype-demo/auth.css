@@ -1,0 +1,24 @@
+.phone-screen > div:first-child:has(.auth) {padding-top:0!important}
+.auth {--edge:30px;--safe:54px;overflow-y:auto;scrollbar-width:none;color:var(--text);background:var(--page);height:100%}
+.welcome {position:relative;background:#f6cdb7 url(assets/occasion.webp) 59% center/cover;height:34%;min-height:210px;color:#682c21}
+.welcome strong {position:absolute;left:var(--edge);bottom:32%;font:700 29px/1.2 'Songti SC',SimSun,serif;letter-spacing:3px}
+.welcome a {position:absolute;top:var(--safe);left:calc(var(--edge) - 14px);width:44px;height:44px;display:grid;place-items:center;color:inherit}
+#account {position:relative;margin-top:-24px;background:var(--page);border-radius:26px 26px 0 0;padding:36px var(--edge) 22px}
+#account h1 {font-size:28px;font-weight:700;margin:0 0 32px;line-height:1.3}
+#account label {display:block;font-size:14px;font-weight:600;margin:24px 0 2px}
+#account input {background:transparent;color:var(--text);height:48px;border:0;border-bottom:1px solid var(--border-strong);border-radius:0;width:100%;padding:0;font-size:16px;outline:none;box-shadow:none}
+#account input:focus {border-color:var(--highlight);box-shadow:0 1px var(--highlight)}
+.secret {position:relative}
+#account #secret {padding-right:48px}
+#reveal {position:absolute;right:0;top:0;height:48px;width:44px;color:var(--text-2);display:grid;place-items:center}
+#reveal[aria-pressed=true] .slash {display:none}
+#feedback {font-size:13px;min-height:22px;margin:10px 0;color:var(--highlight)}
+#account button[type=submit] {width:100%;height:52px;border-radius:14px;font-size:17px;font-weight:600;letter-spacing:2px}
+.switch-account {text-align:center;font-size:14px;margin-top:14px;color:var(--text-2)}
+.switch-account a {display:inline-block;padding:12px 4px;color:var(--highlight);font-weight:600}
+.auth:has(#again) .welcome {height:28%;min-height:185px}
+.auth:has(#again) #account {padding-top:26px}
+#account:has(#again) h1 {margin-bottom:20px}
+#account:has(#again) label {margin-top:16px}
+@media(max-width:480px){.auth{--safe:calc(8px + env(safe-area-inset-top));--edge:clamp(22px,7vw,32px)}}
+@media(max-height:720px) and (max-width:480px){.auth .welcome,.auth:has(#again) .welcome{height:25%;min-height:150px}#account,.auth:has(#again) #account{padding-block:20px 8px}#account h1,#account:has(#again) h1{margin-bottom:12px}#account label,#account:has(#again) label{margin-top:10px}#feedback{margin:4px 0}.switch-account{margin-top:6px}}
