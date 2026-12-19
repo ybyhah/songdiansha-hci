@@ -157,7 +157,9 @@ section{position:relative;overflow:hidden}
 .feature-img .ftag{position:absolute;right:0;top:0;background:var(--primary);color:#FFF3E8;font-size:3.4cqw;letter-spacing:.16em;padding:1.5cqw 2.6cqw}
 /*内阴影*/
 /* 确保原有定位元素层级在内阴影之上 */
-.feature-img .fnum,.feature-img .ftag {display:none;}
+.feature-img .fnum,.feature-img .ftag {position:static;display:inline-flex;vertical-align:middle;margin:2.4cqw 0 0 2.8cqw;}
+.feature-img .fnum {width:9cqw;height:9cqw;border-radius:50%;background:var(--primary-dark);border:1px solid rgba(201,160,99,.7);align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:4.2cqw;color:var(--gold);line-height:1;box-shadow:0 .5cqw 1.6cqw rgba(74,30,23,.28);}
+.feature-img .ftag {background:var(--primary);color:#FFF3E8;font-size:3.4cqw;letter-spacing:.16em;padding:1.5cqw 2.6cqw;}
 /* 用伪元素绘制内阴影覆盖层 */
 .feature-img::after {display:none;}
 /**/
