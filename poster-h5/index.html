@@ -142,16 +142,14 @@ section{position:relative;overflow:hidden}
 .feature-img {
     position: relative;
     overflow: hidden;
-    height: 56cqw; /* 三张功能图统一展示高度，避免第一张过长 */
+    height: auto; /* 完整显示三张截图，保留主要信息 */
     background: #EADBCB;
 }
 
 .feature-img img {
     display: block; /* 2. 消除图片底部默认的基线空隙 */
     width: 100%;    /* 宽度始终填满容器 */
-    height: 100%;   /* 与功能图容器等高 */
-    object-fit: cover;
-    object-position: center 25%;
+    height: auto;   /* 按截图比例完整展示 */
     /* 去掉原来的 height: 100% 和 object-fit: cover */
     filter: sepia(.18) saturate(.9);
 }
@@ -314,7 +312,7 @@ section{position:relative;overflow:hidden}
 
     <article class="feature">
       <div class="feature-img">
-        <img src="assets/phase-final-relation-2.png" alt="关系人档案界面">
+        <img src="assets/feature-relation.png" alt="关系人档案界面">
         <span class="ftag serif">关系 · 记录</span>
         <span class="fnum">01</span>
       </div>
@@ -347,7 +345,7 @@ section{position:relative;overflow:hidden}
 
         <article class="feature">
       <div class="feature-img">
-        <img src="assets/phase-final-consultant.png" alt="选礼顾问界面">
+        <img src="assets/feature-consultant.png" alt="选礼顾问界面">
         <span class="ftag serif">选礼 · 顾问</span>
         <span class="fnum">02</span>
       </div>
@@ -363,7 +361,7 @@ section{position:relative;overflow:hidden}
 
     <article class="feature">
       <div class="feature-img">
-        <img src="assets/phase-final-trace.png" alt="社区研究界面">
+        <img src="assets/feature-trace.png" alt="社区研究界面">
         <span class="ftag serif">正品 · 溯源</span>
         <span class="fnum">03</span>
       </div>
