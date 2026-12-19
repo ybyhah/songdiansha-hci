@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#4A1E17">
+<title>送点啥 · 礼品研究社区 | 项目海报</title>
+<style>
+/* ============================================================
+   送点啥 · 移动端 H5 海报
+   设计宽度 750px（等比缩放，单元 1cqw = 容器宽度 1%）
+   配色：主色 #974536 同色系（陶土棕 / 深焙棕 / 暖沙 / 香槟金）
+   所有样式集中在此，方便直接编辑修改
+   ============================================================ */
+
+:root{
+  --primary:      #974536;   /* 主色调（指定） */
+  --primary-deep: #6E2E22;   /* 深焙棕 */
+  --primary-dark: #4A1E17;   /* 最深棕（近黑） */
+  --accent:       #C08A6A;   /* 暖陶土 */
+  --sand:         #E7D3C2;   /* 暖沙 */
+  --gold:         #C9A063;   /* 香槟金 */
+  --paper:        #FBF5EE;   /* 暖白纸 */
+  --paper-2:      #F3E7DA;   /* 深一档纸 */
+  --ink:          #3B2721;   /* 墨棕 */
+  --muted:        #8B6A5C;   /* 柔棕灰 */
+  --line:         rgba(151,69,54,.22);
+}
+*{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth}
+body{
+  background:#2A110D;
+  font-family:"PingFang SC","Microsoft YaHei","Hiragino Sans GB",sans-serif;
+  color:var(--ink);
+  display:flex;justify-content:center;
+}
+.serif{font-family:"Songti SC","STSong","Noto Serif CJK SC","SimSun",serif}
+
+/* ---------- 海报容器 ---------- */
+.poster{
+  width:100%;max-width:750px;position:relative;overflow:hidden;
+  container-type:inline-size;
+  background:var(--paper);
+  box-shadow:0 0 60px rgba(0,0,0,.45);
+}
+/* 纸张颗粒纹理 */
+.poster::after{
+  content:"";position:absolute;inset:0;z-index:60;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.55'/%3E%3C/svg%3E");
+  opacity:.055;mix-blend-mode:multiply;
+}
+
+/* ---------- 顶部进度条 ---------- */
+.progress{position:fixed;top:0;left:50%;transform:translateX(-50%);width:100%;max-width:750px;height:3px;z-index:80;background:rgba(255,255,255,.08)}
+.progress i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--accent));box-shadow:0 0 8px var(--gold)}
+
+/* ---------- 通用排版 ---------- */
+section{position:relative;overflow:hidden}
+.pad{padding-left:7.2cqw;padding-right:7.2cqw}
+.eyebrow{
+  display:flex;align-items:center;gap:1.6cqw;
+  font-size:1.85cqw;letter-spacing:.34em;color:var(--primary);
+  font-weight:600;text-transform:uppercase;
+}
+.eyebrow::before{content:"";width:4.4cqw;height:1px;background:var(--primary)}
+.sec-title{font-size:6.6cqw;line-height:1.22;color:var(--primary-dark);font-weight:700;letter-spacing:.01em}
+.sec-title .hl{color:var(--primary)}
+.divider{height:1px;background:var(--line);width:100%}
+
+/* ---------- 01 封面 ---------- */
+.hero{min-height:132cqw;color:#FFF6EE;display:flex;flex-direction:column;justify-content:space-between;padding-top:6.5cqw;padding-bottom:5.5cqw;background:#2E110C}
+.hero-bg{position:absolute;inset:-6% 0;z-index:0;will-change:transform}
+.hero-bg img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:sepia(.3) saturate(.85) brightness(.62) contrast(1.05)}
+.hero-bg::after{content:"";position:absolute;inset:0;background:
+  linear-gradient(180deg,rgba(74,30,23,.86) 0%,rgba(74,30,23,.28) 34%,rgba(46,17,12,.55) 66%,rgba(42,17,13,.96) 100%),
+  radial-gradient(120% 80% at 50% 20%,rgba(151,69,54,.35),transparent 60%);}
+.hero > *{position:relative;z-index:2}
+.hero-top{display:flex;justify-content:space-between;align-items:flex-start}
+.brand{display:flex;align-items:center;gap:1.6cqw}
+.brand-mark{
+  width:6.4cqw;height:6.4cqw;border:1px solid var(--gold);border-radius:50%;
+  display:flex;align-items:center;justify-content:center;color:var(--gold);
+  font-size:3.4cqw;line-height:1;font-family:"Songti SC","STSong",serif;
+}
+.brand-txt{font-size:1.9cqw;letter-spacing:.26em;color:#F0DCCB}
+.hero-tag{font-size:1.6cqw;letter-spacing:.2em;line-height:1.9;text-align:right;color:#EBD3C1;opacity:.85}
+.hero-mid{text-align:center;padding:4cqw 0 2cqw}
+.hero-kicker{font-size:1.85cqw;letter-spacing:.5em;color:var(--gold);margin-bottom:3.2cqw}
+.hero-title{
+  font-family:"Songti SC","STSong","Noto Serif CJK SC",serif;
+  font-size:19cqw;line-height:1.05;letter-spacing:.06em;font-weight:700;
+  color:#FFF7EF;text-shadow:0 .6cqw 3cqw rgba(0,0,0,.3);
+}
+.hero-title span{color:#E6B98C}
+.hero-en{font-size:1.9cqw;letter-spacing:.52em;color:#EACDB5;margin-top:2.6cqw}
+.hero-rule{display:flex;align-items:center;gap:1.8cqw;justify-content:center;margin:4cqw 0 3.2cqw;color:var(--gold)}
+.hero-rule::before,.hero-rule::after{content:"";height:1px;width:16cqw;background:linear-gradient(90deg,transparent,var(--gold))}
+.hero-rule::after{background:linear-gradient(90deg,var(--gold),transparent)}
+.hero-rule .dot{width:.9cqw;height:.9cqw;background:var(--gold);transform:rotate(45deg)}
+.hero-slogan{font-family:"Songti SC","STSong",serif;font-size:5.2cqw;letter-spacing:.16em;color:#F6E3D2}
+.hero-sub{font-size:2.35cqw;letter-spacing:.1em;color:#E7CDB9;margin-top:1.8cqw;opacity:.92}
+.hero-bottom{display:flex;justify-content:space-between;align-items:flex-end}
+.hero-info{font-size:1.75cqw;line-height:2;letter-spacing:.12em;color:#E3C7B4;opacity:.86}
+.hero-info b{color:var(--gold);font-weight:600}
+.scroll-cue{display:flex;flex-direction:column;align-items:center;gap:1.2cqw;color:var(--gold);font-size:1.5cqw;letter-spacing:.2em}
+.scroll-cue .line{width:1px;height:6cqw;background:linear-gradient(var(--gold),transparent);animation:cue 1.8s ease-in-out infinite}
+@keyframes cue{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+/* ---------- 02 引言 ---------- */
+.intro{padding-top:11cqw;padding-bottom:10cqw;background:var(--paper)}
+.intro .num{font-family:Georgia,serif;font-size:14cqw;line-height:.8;color:var(--sand);position:absolute;right:6cqw;top:8cqw;font-style:italic}
+.intro-statement{font-family:"Songti SC","STSong",serif;font-size:8.2cqw;line-height:1.5;color:var(--primary-dark);margin:5cqw 0 4cqw;position:relative;z-index:2}
+.intro-statement em{font-style:normal;color:var(--primary);border-bottom:.7cqw solid rgba(201,160,99,.55);padding-bottom:.4cqw}
+.intro-desc{font-size:2.5cqw;line-height:2;color:var(--muted);max-width:80%;position:relative;z-index:2}
+.stats{display:flex;margin-top:8cqw;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:4.6cqw 0}
+.stat{flex:1;text-align:center;position:relative}
+.stat + .stat::before{content:"";position:absolute;left:0;top:12%;height:76%;width:1px;background:var(--line)}
+.stat .v{font-family:Georgia,serif;font-size:6.4cqw;color:var(--primary);font-style:italic;line-height:1}
+.stat .l{font-size:1.9cqw;letter-spacing:.14em;color:var(--muted);margin-top:1.4cqw}
+
+/* ---------- 03 核心问题 ---------- */
+.problem{padding-top:10cqw;padding-bottom:11cqw;background:var(--primary-dark);color:#F3E2D4}
+.problem .eyebrow{color:var(--gold)}
+.problem .eyebrow::before{background:var(--gold)}
+.problem .sec-title{color:#FFF3E7;margin:4cqw 0 2.8cqw}
+.problem .lead{font-size:2.5cqw;line-height:1.95;color:#D9BCA8;max-width:88%}
+.pains{margin-top:8cqw}
+.pain{display:flex;gap:4.4cqw;padding:5cqw 0;border-top:1px solid rgba(233,203,180,.18)}
+.pain:last-child{border-bottom:1px solid rgba(233,203,180,.18)}
+.pain .pn{font-family:Georgia,serif;font-style:italic;font-size:8cqw;color:var(--gold);line-height:1;min-width:13cqw}
+.pain h4{font-family:"Songti SC","STSong",serif;font-size:4cqw;color:#FFF2E6;letter-spacing:.05em;margin-bottom:1.6cqw}
+.pain p{font-size:2.2cqw;line-height:1.95;color:#CCA790}
+.pain .quote{font-size:2.2cqw;color:var(--gold);margin-top:1.8cqw;font-family:"Songti SC","STSong",serif}
+
+/* ---------- 04 解决方案 ---------- */
+.solution{padding-top:11cqw;padding-bottom:9cqw;background:var(--paper-2)}
+.solution .head{margin-bottom:8cqw}
+.solution .sec-title{margin-top:4cqw}
+.feature{background:var(--paper);margin-bottom:4.6cqw;border:1px solid rgba(151,69,54,.14);box-shadow:0 1.4cqw 4cqw rgba(74,30,23,.07)}
+/* .feature-img{position:relative;overflow:hidden;height:56cqw;background:#EADBCB}
+.feature-img img{width:100%;height:100%;object-fit:cover;object-position: center 25%;filter:sepia(.18) saturate(.9)} */
+.feature-img {
+    position: relative;
+    overflow: hidden;
+    height: auto; /* 1. 去掉固定的 56cqw，让容器高度由图片撑开 */
+    background: #EADBCB;
+}
+
+.feature-img img {
+    display: block; /* 2. 消除图片底部默认的基线空隙 */
+    width: 100%;    /* 宽度始终填满容器 */
+    height: auto;   /* 高度按图片原始比例自适应，完整展示 */
+    /* 去掉原来的 height: 100% 和 object-fit: cover */
+    filter: sepia(.18) saturate(.9);
+}
+.feature-img .fnum{position:absolute;left:2.8cqw;top:2.6cqw;width:9cqw;height:9cqw;border-radius:50%;background:var(--primary-dark);border:1px solid rgba(201,160,99,.7);display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:4.2cqw;color:var(--gold);line-height:1;box-shadow:0 .5cqw 1.6cqw rgba(74,30,23,.28)}
+.feature-img .ftag{position:absolute;right:0;top:0;background:var(--primary);color:#FFF3E8;font-size:3.4cqw;letter-spacing:.16em;padding:1.5cqw 2.6cqw}
+/*内阴影*/
+/* 确保原有定位元素层级在内阴影之上 */
+.feature-img .fnum,.feature-img .ftag {z-index: 2;}
+/* 用伪元素绘制内阴影覆盖层 */
+.feature-img::after {content: "";position: absolute;inset: 0;pointer-events: none;z-index: 1;box-shadow:inset 0 0 3.2cqw rgba(74, 30, 23, .25),inset 0 0 0 1px rgba(151, 69, 54, .12);}
+/**/
+.feature-body{padding:5cqw 5.4cqw 5.6cqw}
+.feature-body h3{font-family:"Songti SC","STSong",serif;font-size:5.6cqw;color:var(--primary-dark);letter-spacing:.04em;display:flex;align-items:baseline;gap:2cqw}
+.feature-body h3 small{font-family:Georgia,serif;font-style:italic;font-size:2.6cqw;color:var(--gold)}
+.feature-body .eq{display:inline-block;margin:2.6cqw 0 2.2cqw;font-family:"Songti SC","STSong",serif;font-size:3.4cqw;color:var(--primary);background:rgba(151,69,54,.08);padding:1.2cqw 2.4cqw;letter-spacing:.08em}
+.feature-body ul{list-style:none;margin-top:2.4cqw}
+.feature-body li{font-size:2.35cqw;line-height:2.05;color:var(--muted);padding-left:3.4cqw;position:relative}
+.feature-body li::before{content:"";position:absolute;left:0;top:1.5cqw;width:1.2cqw;height:1.2cqw;background:var(--gold);transform:rotate(45deg)}
+
+/* ---------- 05 设计过程 ---------- */
+.process{padding-top:11cqw;padding-bottom:11cqw;background:var(--paper)}
+.process .head{margin-bottom:9cqw;display:flex;justify-content:space-between;align-items:flex-end}
+.process .head .sec-title{margin-top:4cqw}
+.process .head .stamp{font-family:"Songti SC","STSong",serif;font-size:2cqw;color:var(--primary);border:1px solid var(--primary);padding:1.4cqw 2cqw;letter-spacing:.1em;transform:rotate(-6deg);opacity:.8}
+.phase{margin-bottom:9cqw}
+.phase:last-child{margin-bottom:0}
+.phase-head{display:flex;align-items:center;gap:2.6cqw;margin-bottom:3.4cqw}
+.phase-head .step{width:6.4cqw;height:6.4cqw;border-radius:50%;background:var(--primary);color:#FFF4EA;display:flex;align-items:center;justify-content:center;font-family:Georgia,serif;font-style:italic;font-size:3cqw;flex:none}
+.phase-head h4{font-family:"Songti SC","STSong",serif;font-size:4.6cqw;color:var(--primary-dark)}
+.phase-head .en{font-size:1.7cqw;letter-spacing:.2em;color:var(--gold);margin-left:auto}
+.phase-note{font-size:2.2cqw;color:var(--muted);margin-bottom:3cqw;line-height:1.8}
+.phase-img{position:relative;padding:2.4cqw;background:var(--paper-2);border:1px solid rgba(151,69,54,.14)}
+.phase-img img{width:100%;display:block;filter:sepia(.12) saturate(.92)}
+.phase-img .cap{position:absolute;bottom:-1.4cqw;left:3cqw;background:var(--primary);color:#FFF3E8;font-size:1.7cqw;letter-spacing:.12em;padding:1cqw 2cqw}
+.timeline{position:absolute;left:calc(7.2cqw + 3.2cqw);top:0;bottom:0;width:1px;background:linear-gradient(var(--sand),var(--primary));opacity:.35;z-index:0}
+.process .inner{position:relative;z-index:1}
+
+/* ---------- 06 团队 ---------- */
+.team{padding-top:10cqw;padding-bottom:10cqw;background:var(--sand)}
+.team .sec-title{color:var(--primary-dark)}
+.team .sub{font-size:2.4cqw;color:#7C5A4A;margin-top:3cqw}
+.members{display:grid;grid-template-columns:1fr 1fr;gap:2.6cqw;margin-top:8cqw}
+/*.member{background:var(--paper);border:1px solid rgba(151,69,54,.16);padding:4.4cqw;display:flex;flex-direction:column;gap:2cqw}*/
+.member{grid-column:1/-1;background: var(--paper);border: 1px solid rgba(151,69,54,.16);padding: 4.4cqw;display: flex;flex-direction: row;align-items: center;gap: 4cqw;}/*新成员卡片，布局与leader一样*/
+.member.lead{grid-column:1 / -1;flex-direction:row;align-items:center;gap:4cqw;background:var(--primary);border-color:var(--primary)}
+.member .av{width:9.4cqw;height:9.4cqw;border-radius:50%;background:var(--paper-2);display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:4.6cqw;color:var(--primary);flex:none}
+.member.lead .av{background:rgba(255,255,255,.14);color:#FFF0E2;border:1px solid var(--gold)}
+.member .role{font-size:1.7cqw;letter-spacing:.14em;color:var(--gold)}
+.member .name{font-family:"Songti SC","STSong",serif;font-size:4cqw;color:var(--primary-dark)}
+.member.lead .role{color:#E9C79F}
+.member.lead .name{color:#FFF3E7;font-size:5cqw}
+
+/* ---------- 07 尾页 ---------- */
+.outro{min-height:96cqw;background:var(--primary-dark);color:#F3E2D4;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding-top:10cqw;padding-bottom:10cqw}
+.outro .seal{width:14cqw;height:14cqw;border:1px solid var(--gold);border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:"Songti SC","STSong",serif;font-size:6cqw;color:var(--gold);margin-bottom:6cqw;position:relative}
+.outro .seal::before{content:"";position:absolute;inset:1cqw;border:1px solid rgba(201,160,99,.45);border-radius:50%}
+.outro h2{font-family:"Songti SC","STSong",serif;font-size:8.4cqw;line-height:1.45;color:#FFF4E8;letter-spacing:.06em}
+.outro h2 span{color:#E5B98C}
+.outro .end-en{font-size:1.9cqw;letter-spacing:.46em;color:var(--gold);margin-top:4cqw}
+.outro .rule{width:24cqw;height:1px;background:var(--gold);margin:7cqw 0;opacity:.7}
+.outro .meta{font-size:2cqw;line-height:2.1;color:#C9A892;letter-spacing:.14em}
+.outro .meta b{color:#EBD0BB;font-weight:500}
+
+/* ---------- 出场动画 ---------- */
+.reveal{opacity:0;transform:translateY(4cqw);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+.reveal.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+
+@media (max-width:480px){ body{background:var(--primary-dark)} }
+</style>
+</head>
+<body>
+
+<div class="progress"><i id="bar"></i></div>
+
+<main class="poster" id="poster">
+
+  <!-- ============ 封面 ============ -->
+  <section class="hero pad">
+    <div class="hero-bg" id="heroBg">
+      <img src="assets/box-scene.jpg" alt="礼品场景">
+    </div>
+
+    <div class="hero-top">
+      <div class="brand">
+        <div class="brand-mark serif">礼</div>
+        <div class="brand-txt serif">送点啥</div>
+      </div>
+      <div class="hero-tag">HCI · 2026<br>课程项目海报</div>
+    </div>
+
+    <div class="hero-mid">
+      <div class="hero-kicker">GIFT RESEARCH COMMUNITY</div>
+      <h1 class="hero-title">送点<span>啥</span></h1>
+      <!-- <div class="hero-en">SONG DIAN SHA</div> -->
+      <div class="hero-en">WHAT TO GIVE</div>
+      <div class="hero-rule"><i class="dot"></i></div>
+      <div class="hero-slogan serif">送得更快 · 送得更好</div>
+      <div class="hero-sub">一个真实好用的礼品研究社区</div>
+    </div>
+
+    <div class="hero-bottom">
+      <div class="hero-info"><b>24 数媒 1 班 · 陈川<br>24 计科 2 班 · 于博源<br>24 数媒 2 班 · 杨明举<br>24 数媒 2 班 · 王宇航</b></div>
+      <div class="scroll-cue"><span>SCROLL</span><i class="line"></i></div>
+    </div>
+  </section>
+
+  <!-- ============ 引言 / 产品简介 ============ -->
+  <section class="intro pad reveal">
+    <div class="num">01</div>
+    <div class="eyebrow">About the product · 产品简介</div>
+    <h2 class="intro-statement serif">让每一份心意<br>都有<em>据可依</em></h2>
+    <p class="intro-desc">送礼，从来不是一件小事。我们打造一个真实、好用的礼品研究社区，用真实评价与关系档案，帮你在对的场合，把对的礼物，送给对的人。</p>
+    <div class="stats">
+      <div class="stat"><div class="v">3</div><div class="l">核心解决方案</div></div>
+      <div class="stat"><div class="v">8</div><div class="l">设计流程阶段</div></div>
+      <div class="stat"><div class="v">1</div><div class="l">礼品研究社区</div></div>
+    </div>
+  </section>
+
+  <!-- ============ 核心问题 ============ -->
+  <section class="problem pad reveal">
+    <div class="eyebrow">The problem · 核心问题</div>
+    <h2 class="sec-title serif">送礼难，<br>难在哪里？</h2>
+    <p class="lead">送礼的本质，是在信息不对称下，为「特定关系 + 特定场合」匹配一份合适的礼物。我们从一个真实的送礼人视角出发，提炼出三个最痛的时刻。</p>
+    <div class="pains">
+      <div class="pain">
+        <div class="pn">01</div>
+        <div>
+          <h4>怕忘记 · 重要日期</h4>
+          <p>朋友多、社交圈广，生日与纪念日总在临近才想起，准备时间被压缩，一旦错过，只剩愧疚。</p>
+          <div class="quote">「我怕他们认为这段关系没有被重视。」</div>
+        </div>
+      </div>
+      <div class="pain">
+        <div class="pn">02</div>
+        <div>
+          <h4>怕翻车 · 货不对板</h4>
+          <p>评价很好，实物却与图片不符；一次失手，损失的不只是预算，更是想好好表达的那份心意。</p>
+          <div class="quote">「一次货不对板，心意就落空了。」</div>
+        </div>
+      </div>
+      <div class="pain">
+        <div class="pn">03</div>
+        <div>
+          <h4>怕失分寸 · 预算与得体</h4>
+          <p>关系、预算、节日、喜好……维度太多，怕买贵，更怕买错，只盼每一次都能「送得稳妥」。</p>
+          <div class="quote">「至少，让我每次都送得稳妥。」</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 解决方案 ============ -->
+  <section class="solution pad reveal">
+    <div class="head">
+      <div class="eyebrow">Our solution · 解决方案</div>
+      <h2 class="sec-title serif">三个功能，<br>把难题变简单</h2>
+    </div>
+
+    <article class="feature">
+      <div class="feature-img">
+        <img src="assets/phase-final-relation-2.png" alt="关系人档案界面">
+        <span class="ftag serif">关系 · 记录</span>
+        <span class="fnum">01</span>
+      </div>
+      <div class="feature-body">
+        <h3 class="serif">关系人档案 <small>Profile</small></h3>
+        <p style="font-size:2.3cqw;line-height:1.9;color:var(--muted);margin-top:1.6cqw">把重要的人，认真记下来。</p>
+        <ul>
+          <li>每段关系，一一厘清</li>
+          <li>重要日期，我帮您记</li>
+          <li>所有礼物，均有记录</li>
+        </ul>
+      </div>
+    </article>
+
+    <!-- <article class="feature">
+      <div class="feature-img">
+        <img src="assets/phase-final-home.png" alt="多维条件快捷筛礼界面">
+        <span class="ftag serif">筛选 · 匹配</span>
+        <span class="fnum">02</span>
+      </div>
+      <div class="feature-body">
+        <h3 class="serif">多维条件快捷筛礼 <small>Filter</small></h3>
+        <div class="eq serif">人 + 场合 + 喜好 = 满意</div>
+        <ul>
+          <li>按关系、场合、预算快速缩小候选</li>
+          <li>真实评价背书，降低「货不对板」风险</li>
+        </ul>
+      </div>
+    </article> -->
+
+        <article class="feature">
+      <div class="feature-img">
+        <img src="assets/phase-final-consultant.png" alt="选礼顾问界面">
+        <span class="ftag serif">选礼 · 顾问</span>
+        <span class="fnum">02</span>
+      </div>
+      <div class="feature-body">
+        <h3 class="serif">选礼顾问 <small>Consultant</small></h3>
+        <div class="eq serif">AI + 需求 + 筛选 = 省时 + 满意</div>
+        <ul>
+          <li>按关系、场合、预算快速缩小候选</li>
+          <li>AI推荐 · 快速提取关键信息</li>
+        </ul>
+      </div>
+    </article>
+
+    <article class="feature">
+      <div class="feature-img">
+        <img src="assets/phase-final-trace.png" alt="社区研究界面">
+        <span class="ftag serif">正品 · 溯源</span>
+        <span class="fnum">03</span>
+      </div>
+      <div class="feature-body">
+        <h3 class="serif">正品溯源 <small>Trace</small></h3>
+        <p style="font-size:2.3cqw;line-height:1.9;color:var(--muted);margin-top:1.6cqw">展示权威资质，让您买得放心。</p>
+        <ul>
+          <li>真实背书，降低「货不对板」风险</li>
+        </ul>
+      </div>
+    </article>
+  </section>
+
+  <!-- ============ 设计过程 ============ -->
+  <section class="process pad reveal">
+    <div class="head">
+      <div>
+        <div class="eyebrow">Design process · 设计过程</div>
+        <h2 class="sec-title serif">从一张草图，<br>到真实可用</h2>
+      </div>
+      <div class="stamp serif">LOFI → HIFI → DEMO</div>
+    </div>
+
+    <div class="inner">
+      <div class="phase">
+        <div class="phase-head"><span class="step">1</span><h4 class="serif">低保真原型</h4><span class="en">LOW-FIDELITY</span></div>
+        <p class="phase-note">搭基本布局与跳转逻辑，先跑通核心任务流程。</p>
+        <div class="phase-img">
+          <img src="assets/phase-lofi.jpg" alt="低保真纸面原型">
+          <span class="cap">布局 · 跳转逻辑</span>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="step">2</span><h4 class="serif">高保真原型</h4><span class="en">HI-FIDELITY</span></div>
+        <p class="phase-note">丰富视觉样式与细节，让界面逼近最终成品。</p>
+        <div class="phase-img">
+          <img src="assets/phase-hifi.png" alt="高保真原型界面">
+          <span class="cap">样式 · 逼近成品</span>
+        </div>
+      </div>
+
+      <div class="phase">
+        <div class="phase-head"><span class="step">3</span><h4 class="serif">最终成品</h4><span class="en">FINAL PRODUCT</span></div>
+        <p class="phase-note">精调样式、接入真实数据，完整可用的前后端应用。</p>
+        <div class="phase-img">
+          <img src="assets/phase-final.png" alt="最终成品界面">
+          <span class="cap">精调 · 真实数据</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ 团队 ============ -->
+  <section class="team pad reveal">
+    <div class="eyebrow">The team · 项目成员</div>
+    <h2 class="sec-title serif" style="margin-top:4cqw">一起，把它做出来</h2>
+    <p class="sub">从调研、构思到开发与视觉呈现，四个人完成一次完整的产品实践。</p>
+    <div class="members">
+      <div class="member lead">
+        <div class="av serif">陈</div>
+        <div><div class="role">PROJECT MANAGER</div><div class="name serif">陈川 · 项目经理</div></div>
+      </div>
+      <div class="member"><div class="av serif">于</div><div><div class="role">MEMBER</div><div class="name serif">于博源 · 前端设计</div></div></div>
+      <div class="member"><div class="av serif">杨</div><div><div class="role">MEMBER</div><div class="name serif">杨明举 · 后端开发</div></div></div>
+      <div class="member"><div class="av serif">王</div><div><div class="role">MEMBER</div><div class="name serif">王宇航 · 前端开发</div></div></div>
+    </div>
+  </section>
+
+  <!-- ============ 尾页 ============ -->
+  <section class="outro pad reveal">
+    <div class="seal serif">礼</div>
+    <h2 class="serif">让每一份心意<br><span>都不被辜负</span></h2>
+    <div class="end-en">GIFT RESEARCH COMMUNITY</div>
+    <div class="rule"></div>
+    <div class="meta">送得更快 · 送得更好<br><b>送点啥 · 礼品研究社区</b><br>人机交互课程 · 2026</div>
+  </section>
+
+</main>
+
+<script>
+/* 滚动进度 + 出场动画 + 封面视差（均可自由删改） */
+var bar=document.getElementById('bar'),
+    poster=document.getElementById('poster'),
+    heroBg=document.getElementById('heroBg');
+
+function onScroll(){
+  var h=document.documentElement,
+      max=(h.scrollHeight-h.clientHeight)||1,
+      p=Math.min(1,h.scrollTop/max);
+  bar.style.width=(p*100)+'%';
+  if(heroBg){
+    var y=Math.min(h.scrollTop,poster.offsetWidth*1.4);
+    heroBg.style.transform='translateY('+(y*0.14)+'px)';
+  }
+}
+window.addEventListener('scroll',onScroll,{passive:true});
+onScroll();
+
+if('IntersectionObserver' in window){
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(function(el){io.observe(el);});
+}else{
+  document.querySelectorAll('.reveal').forEach(function(el){el.classList.add('in');});
+}
+</script>
+</body>
+</html>
