@@ -142,14 +142,16 @@ section{position:relative;overflow:hidden}
 .feature-img {
     position: relative;
     overflow: hidden;
-    height: auto; /* 1. 去掉固定的 56cqw，让容器高度由图片撑开 */
+    height: 56cqw; /* 三张功能图统一展示高度，避免第一张过长 */
     background: #EADBCB;
 }
 
 .feature-img img {
     display: block; /* 2. 消除图片底部默认的基线空隙 */
     width: 100%;    /* 宽度始终填满容器 */
-    height: auto;   /* 高度按图片原始比例自适应，完整展示 */
+    height: 100%;   /* 与功能图容器等高 */
+    object-fit: cover;
+    object-position: center 25%;
     /* 去掉原来的 height: 100% 和 object-fit: cover */
     filter: sepia(.18) saturate(.9);
 }
